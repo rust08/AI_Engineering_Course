@@ -1,0 +1,1471 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI Engineering — материалы курса</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f4f6f9;color:#223047;font:16px/1.65 system-ui,-apple-system,Segoe UI,sans-serif}header{background:#14283f;color:#f2f7ff;padding:42px max(5vw,24px) 34px}header h1{font-size:clamp(27px,4vw,44px);line-height:1.1;max-width:900px;margin:0 0 12px}header p{color:#bdd2e6;margin:0}nav{position:sticky;top:0;background:#fff;box-shadow:0 2px 8px #14283f18;display:flex;gap:10px;flex-wrap:wrap;padding:12px max(5vw,20px);z-index:2}nav a{padding:6px 12px;border:1px solid #d6e1eb;border-radius:6px;text-decoration:none;font-size:14px;font-weight:600}main{max-width:1100px;margin:24px auto;padding:0 18px}article{background:#fff;padding:clamp(18px,4vw,46px);border:1px solid #dce3ea;border-radius:12px;margin:0 0 28px;scroll-margin-top:100px;overflow-x:auto}h1{font-size:31px;line-height:1.2;color:#14283f;margin-top:0}h2{font-size:23px;line-height:1.25;margin-top:36px;border-bottom:2px solid #d9e9ee;padding-bottom:8px;color:#183e50}h3{font-size:19px;margin-top:27px;color:#215464}a{color:#076682}blockquote{border-left:4px solid #0f8794;background:#edf7f8;margin:20px 0;padding:12px 18px}blockquote p{margin:0}table{width:100%;border-collapse:collapse;font-size:14px;margin:16px 0 25px}th{text-align:left;background:#203b53;color:#fff}th,td{padding:10px 12px;vertical-align:top;border:1px solid #d9e2ea;overflow-wrap:anywhere}tr:nth-child(even){background:#f3f7fa}pre{white-space:pre-wrap;background:#eff3f7;padding:16px;border-radius:6px}code{font-family:Consolas,monospace;font-size:.9em}hr{border:0;border-top:1px solid #d9e2ea}li{margin:5px 0}footer{max-width:1100px;margin:0 auto 40px;padding:0 20px;color:#53667b;font-size:13px}@media print{nav{display:none}header{background:#fff;color:#14283f;padding:15px}header p{color:#223047}body{background:#fff}article{border:0;padding:0;break-before:page}main{max-width:none;margin:0}h2,h3{break-after:avoid}tr{break-inside:avoid}}</style></head><body><header><h1>AI Engineering &amp; Agentic Software Development</h1><p>Учебная программа · регламент · журнал прогресса · урок 001 | 28.11.2026</p></header><nav><a href="#doc0">Карта курса</a><a href="#doc1">Регламент</a><a href="#doc2">Трекер прогресса</a><a href="#doc3">Урок 001 · SDLC</a></nav><main><article id="doc0"><h1>AI Engineering &amp; Agentic Software Development</h1>
+<p><strong>Карта курса · версия 1.0 · 28 ноября 2026</strong></p>
+<blockquote>
+<p>Цель: понимать инженерные принципы и современные инструменты работы с ИИ, самостоятельно оценивать их пользу и проверять на новом проекте. Не собирать инфраструктуру ради инфраструктуры.</p>
+</blockquote>
+<h2>Исходные условия</h2>
+<ul>
+<li>Пока приоритет — теория и исследование существующих подходов; практику добавляем постепенно.</li>
+<li>Мультиагентная система, которую ранее настраивали, находится на компьютере друга. Это не личная инфраструктура учащегося.</li>
+<li>Личный ноутбук ограничен по диску, RAM и GPU. Основной способ работы — облачные модели, подписки и API. Локальные большие LLM, тяжёлые контейнеры и платные сервисы не обязательны.</li>
+<li>Будущий проект выбираем после знакомства с основными подходами; старые проекты не изменяем ради экспериментов.</li>
+<li>Английские термины сохраняем, объяснения даём по-русски.</li>
+</ul>
+<h2>Карта знаний</h2>
+<table>
+<thead>
+<tr>
+  <th>Область</th>
+  <th>Что изучаем</th>
+  <th>Зачем</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Software Engineering</td>
+  <td>SDLC, SDD, TDD, BDD, DDD, SOLID, архитектура</td>
+  <td>Понимать цикл создания ПО</td>
+</tr>
+<tr>
+  <td>AI Engineering</td>
+  <td>Prompt/Context Engineering, Structured Output, Function Calling</td>
+  <td>Управлять качеством и контекстом моделей</td>
+</tr>
+<tr>
+  <td>Agentic Engineering</td>
+  <td>Harness, Agent Loop, Tools, MCP, Skills, Hooks</td>
+  <td>Понимать механизмы агентной работы</td>
+</tr>
+<tr>
+  <td>Knowledge &amp; Memory</td>
+  <td>RAG, embeddings, retrieval, memory</td>
+  <td>Предоставлять модели релевантные знания</td>
+</tr>
+<tr>
+  <td>Multi-Agent Systems</td>
+  <td>Orchestration, delegation, handoff, parallelization</td>
+  <td>Организовывать совместную работу агентов</td>
+</tr>
+<tr>
+  <td>DevOps</td>
+  <td>Git, worktrees, CI/CD, Docker, sandboxing</td>
+  <td>Воспроизводимая и изолированная разработка</td>
+</tr>
+<tr>
+  <td>Quality &amp; Reliability</td>
+  <td>Evals, guardrails, observability, human-in-the-loop</td>
+  <td>Измерять качество и контролировать риски</td>
+</tr>
+<tr>
+  <td>Production Engineering</td>
+  <td>Security, deployment, monitoring, cost optimization</td>
+  <td>Доставлять и поддерживать работающие продукты</td>
+</tr>
+</tbody>
+</table>
+<h2>Тематический каталог</h2>
+<p><strong>A. Методологии и принципы.</strong> SDLC; SDD (Spec-Driven Development); Spec Kit; TDD; BDD; DDD; SOLID; DRY; KISS; YAGNI; ADR; Clean Architecture; Design Patterns. Agile, Waterfall, Scrum, Kanban изучаем в контексте SDLC и отдельными углублениями по необходимости.</p>
+<p><strong>B. Работа с нейросетями.</strong> Prompt Engineering; Context Engineering; Structured Output; Function Calling; Context Compaction; Model Routing; Prompt Caching; ReAct; Fine-tuning (позже).</p>
+<p><strong>C. Агенты.</strong> Agent Harness; Agent Loop; MCP; Agent Skills; Hooks; Subagents; Orchestration; Handoff; Human-in-the-loop; A2A; Sandboxing; Agent Memory.</p>
+<p><strong>D. Знания.</strong> RAG; Embeddings; Vector Database; Chunking; Hybrid Search; Reranking; GraphRAG; Knowledge Graph; Semantic Search.</p>
+<p><strong>E. Качество и инфраструктура.</strong> Git Worktrees; CI/CD; GitHub Actions; Unit, Integration, E2E и Regression Testing; Agent Evals; Guardrails; Quality Gates; Observability; Tracing; Docker; Secrets Management; Cost Optimization. Дополнительно — Git, безопасность, развёртывание, мониторинг, документация.</p>
+<h2>Каталог инструментов для исследования</h2>
+<p>Это кандидаты, не список обязательной установки. Перед использованием проверяем актуальную документацию, поддержку платформ, лицензии и расходы. Некоторые инструменты могут измениться или стать неактуальными.</p>
+<table>
+<thead>
+<tr>
+  <th>Направление</th>
+  <th>Кандидаты</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>SDD</td>
+  <td><a href="https://github.com/github/spec-kit">Spec Kit</a>, OpenSpec, BMAD Method</td>
+</tr>
+<tr>
+  <td>Coding agents</td>
+  <td>Codex, Claude Code, OpenCode, Aider</td>
+</tr>
+<tr>
+  <td>Оркестрация</td>
+  <td>LangGraph, CrewAI, OpenAI Agents SDK, AutoGen</td>
+</tr>
+<tr>
+  <td>RAG</td>
+  <td>LlamaIndex, Haystack, LangChain</td>
+</tr>
+<tr>
+  <td>База знаний</td>
+  <td>Obsidian, Markdown, Git</td>
+</tr>
+<tr>
+  <td>Векторные БД</td>
+  <td>Qdrant, Chroma, pgvector</td>
+</tr>
+<tr>
+  <td>Evals</td>
+  <td>Promptfoo, DeepEval, Ragas</td>
+</tr>
+<tr>
+  <td>Observability</td>
+  <td>Langfuse, Phoenix, OpenTelemetry</td>
+</tr>
+<tr>
+  <td>Автоматизация</td>
+  <td>GitHub Actions, n8n, Prefect</td>
+</tr>
+<tr>
+  <td>Тесты</td>
+  <td>pytest, Vitest, Playwright</td>
+</tr>
+<tr>
+  <td>API и маршрутизация</td>
+  <td>LiteLLM, OpenRouter</td>
+</tr>
+<tr>
+  <td>Облачные среды</td>
+  <td>GitHub Codespaces, Google Colab</td>
+</tr>
+</tbody>
+</table>
+<h2>Последовательность обучения</h2>
+<table>
+<thead>
+<tr>
+  <th>Модуль</th>
+  <th>Основные темы</th>
+  <th>Результат</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1. Foundations</td>
+  <td>SDLC → SDD → Spec Kit → TDD → BDD → DDD → SOLID → DRY/KISS/YAGNI → архитектура/ADR</td>
+  <td>Понимать цикл разработки и требования</td>
+</tr>
+<tr>
+  <td>2. Models &amp; Agents</td>
+  <td>Prompt, Context, Harness, Loop, Tool Calling, Structured Output, MCP, Skills, Hooks</td>
+  <td>Понимать, как агент получает контекст и действует</td>
+</tr>
+<tr>
+  <td>3. Knowledge</td>
+  <td>Embeddings, поиск, chunking, RAG, базы, память, GraphRAG</td>
+  <td>Проектировать получение знаний</td>
+</tr>
+<tr>
+  <td>4. Multi-Agent</td>
+  <td>Делегирование, handoff, worktrees, routing, human review</td>
+  <td>Разделять работу и контролировать изменения</td>
+</tr>
+<tr>
+  <td>5. Reliability</td>
+  <td>Тесты, evals, CI/CD, безопасность, observability, расходы</td>
+  <td>Доказывать качество и управлять ресурсами</td>
+</tr>
+<tr>
+  <td>6. Lab &amp; Project</td>
+  <td>Выбор идеи, исследование, спецификация, архитектура, реализация, сравнение</td>
+  <td>Проверить методы на новом проекте</td>
+</tr>
+</tbody>
+</table>
+<p>Порядок внутри модулей допускает изменения; уникальные ID тем в трекере не переиспользуем. Ориентир по распределению усилий: теория 50%, исследования 20%, практика 30%; это не обязательная квота.</p>
+<h2>Практический проект: пока не выбран</h2>
+<table>
+<thead>
+<tr>
+  <th>Кандидат</th>
+  <th>Чему научит</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>AI Knowledge Base</td>
+  <td>RAG, embeddings, источники, API, evals</td>
+</tr>
+<tr>
+  <td>AI Code Review Assistant</td>
+  <td>Git, MCP, анализ изменений, CI, контроль качества</td>
+</tr>
+<tr>
+  <td>AI Research Assistant</td>
+  <td>Поиск, проверка источников, structured output, handoff</td>
+</tr>
+<tr>
+  <td>AI Engineering Lab</td>
+  <td>Сравнение моделей, SDD/TDD, evals, расходы</td>
+</tr>
+</tbody>
+</table>
+<p>Для честного эксперимента можно сравнить A — обычный промпт; B — SDD; C — TDD; D — SDD+TDD; E — несколько агентов; F — несколько агентов с независимым ревью. Сохраняем одинаковые задачи, исходный код, тесты, модель и бюджет там, где это возможно; меняем один фактор за раз. Измеряем успешность тестов, время, дефекты, расходы и переделки. Небольшой эксперимент не доказывает универсального превосходства метода.</p>
+<h2>Лёгкий стек</h2>
+<p>Браузер, облачные чаты, Git, Markdown, простой редактор и Python/Node при необходимости. Агентные CLI и API — по мере изучения. GitHub Actions и облачные среды могут снять часть локальной нагрузки, но имеют лимиты и тарифы. Подписка на чат не гарантирует оплаченный API. Не хранить ключи в Git или конспектах.</p>
+<hr />
+<p><strong>Далее:</strong> <a href="#doc1">правила курса</a> · <a href="#doc2">трекер</a> · <a href="#doc3">урок 001</a></p>
+</article><article id="doc1"><h1>Стандарт обучения и будущей базы знаний</h1>
+<p><strong>Рабочий регламент · версия 1.0 · 28 ноября 2026</strong></p>
+<blockquote>
+<p>Преподаватель объясняет, учащийся понимает, проверяет и фиксирует результаты. Цель — способность самостоятельно выбирать и применять методы, а не количество установленных инструментов.</p>
+</blockquote>
+<h2>Формат урока</h2>
+<table>
+<thead>
+<tr>
+  <th>Часть</th>
+  <th>Содержание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Определение</td>
+  <td>Понятное объяснение и термин на английском</td>
+</tr>
+<tr>
+  <td>Назначение</td>
+  <td>Проблема, которую решает метод, и контекст появления</td>
+</tr>
+<tr>
+  <td>Устройство</td>
+  <td>Принцип работы под капотом, по возможности схема</td>
+</tr>
+<tr>
+  <td>Терминология</td>
+  <td>Ключевые понятия и их различия</td>
+</tr>
+<tr>
+  <td>Примеры</td>
+  <td>Реальные или явно обозначенные учебные сценарии</td>
+</tr>
+<tr>
+  <td>Инструменты</td>
+  <td>Реализации, альтернативы, проверенная документация</td>
+</tr>
+<tr>
+  <td>Применимость</td>
+  <td>Польза, недостатки, ограничения, когда метод избыточен</td>
+</tr>
+<tr>
+  <td>Связи</td>
+  <td>Место в общей инженерной системе</td>
+</tr>
+<tr>
+  <td>Практика</td>
+  <td>Упражнение, мини-эксперимент или план применения</td>
+</tr>
+<tr>
+  <td>Самопроверка</td>
+  <td>Вопросы и критерии освоения</td>
+</tr>
+<tr>
+  <td>Источники</td>
+  <td>Ссылки на документацию, первоисточники и репозитории</td>
+</tr>
+</tbody>
+</table>
+<h2>Правила конспектов</h2>
+<ul>
+<li>После полноценного урока — отдельный скачиваемый <code>.md</code> на русском, английские термины сохраняются. Ориентир 1000–2500 слов, без искусственного растягивания.</li>
+<li>Имя файла: <code>NNN_Topic.md</code>; номер урока не переиспользуется. Заголовок, цели, логические разделы, краткое резюме и ссылки.</li>
+<li>Markdown, таблицы и при необходимости Mermaid; совместимость с Obsidian. Схемы дополняют текст, не заменяют его.</li>
+<li>Отделять проверенные факты, учебные допущения, рекомендации и открытые вопросы. Для быстро меняющихся инструментов указывать дату проверки и версии, если доступны.</li>
+<li>Не выдавать предложенные эксперименты за выполненные. Не считать объяснение модели доказательством понимания ученика.</li>
+<li>По завершении урока обновляем трекер: материал выдан, прочитан (со слов ученика), проверен, применён — разные события.</li>
+</ul>
+<h2>Учебный цикл</h2>
+<ol>
+<li>Прочитать урок, выписать неясные термины.</li>
+<li>Задать вопросы, разобрать примеры, пересказать суть своими словами.</li>
+<li>Ответить на вопросы самопроверки; преподаватель проверяет и даёт обратную связь.</li>
+<li>При необходимости исследовать конкретный инструмент по первоисточникам.</li>
+<li>Провести эксперимент с заранее заданными критериями, записать результат.</li>
+<li>Обновить трекер, сохранить новую версию. Переход к следующей теме возможен до практики, если отложенная практика отмечена явно.</li>
+</ol>
+<h2>Источник истины о прогрессе</h2>
+<p>Файл <code>02_Progress_Tracker.md</code> — основной журнал. Пользователь хранит актуальную копию у себя; в чате преподаватель обновляет её по подтверждённым результатам. Чат не синхронизируется с локальными файлами сам по себе. Если чат переполнится, в новый чат передаём последнюю версию трекера, карту курса, этот регламент и нужные уроки. Продолжать с последнего подтверждённого статуса, а не с предположений.</p>
+<p>Для каждого изменения записывать дату, ID темы, статус до/после и основание. Не удалять историю без причины. Пропуски и непроверенные знания фиксировать явно. Трекер хранит планы исследований, эксперименты, проекты, вопросы и следующие действия.</p>
+<h2>Будущая база Obsidian — не создавать сейчас</h2>
+<p>Пока сохраняем обычные файлы. Когда материала станет достаточно:</p>
+<ol>
+<li>Собрать последнюю копию всех конспектов, трекер и исследования.</li>
+<li>Провести редакторскую обработку: убрать дубли, проверить спорные факты и дополнить пробелы.</li>
+<li>Спроектировать категории, словарь, теги, свойства заметок, карты тем (MOC) и внутренние связи.</li>
+<li>Подготовить техническое задание для Codex: правила именования, шаблоны, ссылки, перенос, проверки целостности.</li>
+<li>Создать Vault; проверить отсутствующие и битые ссылки, дубли, навигацию, сохранность исходных материалов.</li>
+<li>Использовать базу при разработке нового проекта и пополнять знания выводами из практики.</li>
+</ol>
+<h2>Восстановление курса в новом чате</h2>
+<p>Скопируй этот текст и приложи последние файлы:</p>
+<blockquote>
+<p>Продолжай мой курс AI Engineering &amp; Agentic Software Development. Прочитай карту курса, регламент и последний трекер; восстанови состояние из подтверждённых записей. Не считай темы освоенными автоматически. Продолжай с указанного следующего действия. Объясняй по-русски, сохраняй английские термины, после урока давай Markdown-конспект и обновлённый трекер. Используй облачные модели и лёгкие инструменты, учитывай слабый ноутбук. Пока не создавай Obsidian Vault; не начинай большой проект без выбора и согласования. Проверяй актуальные инструменты по официальным источникам. Вопросы и эксперименты фиксируй раздельно.</p>
+</blockquote>
+<h2>Принципы</h2>
+<p>Не внедрять технологию из-за популярности; сначала понять проблему, сравнить альтернативы, затем проверить на практике. Начинать с простого. Подтверждать качество независимыми проверками и измерениями. Беречь бюджет API и секреты. Не путать документацию, реализацию и фактическую проверку.</p>
+<hr />
+<p><a href="#doc0">Карта курса</a> · <a href="#doc2">Трекер</a></p>
+</article><article id="doc2"><h1>Трекер обучения · AI Engineering</h1>
+<p><strong>Версия 1.0 · 28 ноября 2026 · основной журнал прогресса</strong></p>
+<blockquote>
+<p>Обновляй этот файл, сохраняя историю. В новом чате приложи последнюю копию. Никакой автоматической синхронизации с локальным файлом нет.</p>
+</blockquote>
+<h2>1. Текущее состояние</h2>
+<table>
+<thead>
+<tr>
+  <th>Показатель</th>
+  <th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Приоритет</td>
+  <td>Теория → исследования → практика</td>
+</tr>
+<tr>
+  <td>Темы в каталоге</td>
+  <td>63 (предварительный план)</td>
+</tr>
+<tr>
+  <td>Полноценные уроки выданы</td>
+  <td>1 — SDLC</td>
+</tr>
+<tr>
+  <td>Темы обзорно обсуждены</td>
+  <td>1 — Spec Kit (вне нумерации уроков)</td>
+</tr>
+<tr>
+  <td>Теория подтверждена самопроверкой</td>
+  <td>0 / 63</td>
+</tr>
+<tr>
+  <td>Исследования завершены с доказательствами</td>
+  <td>0</td>
+</tr>
+<tr>
+  <td>Эксперименты завершены</td>
+  <td>0</td>
+</tr>
+<tr>
+  <td>Новый проект</td>
+  <td>Не выбран</td>
+</tr>
+<tr>
+  <td>Следующий шаг</td>
+  <td>Прочитать 001, самопроверка; далее урок 002 SDD</td>
+</tr>
+</tbody>
+</table>
+<h3>Правила статусов</h3>
+<p><strong>Теория:</strong> <code>NOT_STARTED</code> — не начинали; <code>OVERVIEW</code> — обзор; <code>ISSUED</code> — урок предоставлен; <code>READ</code> — пользователь подтвердил прочтение; <code>REVIEW</code> — проверка начата; <code>VERIFIED</code> — понимание подтверждено ответами/разбором; <code>REVISIT</code> — выявлены пробелы. Статус VERIFIED не означает практического навыка.</p>
+<p><strong>Исследования:</strong> <code>PLANNED</code>, <code>IN_PROGRESS</code>, <code>REVIEW</code>, <code>DONE</code>, <code>DEFERRED</code>, <code>BLOCKED</code>. DONE только при наличии источников, выводов и проверки ограничений; обзор инструмента не равен завершённому сравнительному исследованию.</p>
+<p><strong>Практика и проекты:</strong> <code>IDEA</code>, <code>PLANNED</code>, <code>IN_PROGRESS</code>, <code>REVIEW</code>, <code>DONE</code>, <code>DEFERRED</code>, <code>BLOCKED</code>, <code>CANCELLED</code>. DONE требует проверяемых результатов и выполнения критерия приёмки. Отдельно отмечай неуспешные эксперименты: отрицательный результат тоже полезен. Не обозначай проект готовым только по словам агента.</p>
+<p><strong>Обновление:</strong> меняй статус, дату и ссылку на доказательство, добавляй событие в историю. Не выдумывай время, оценку или результаты. Новые темы получают новые ID; номера уроков не обязаны совпадать с ID тем.</p>
+<h2>2. Теория — реестр тем</h2>
+<h3>1. Software Engineering Foundations</h3>
+<table>
+<thead>
+<tr>
+  <th>ID</th>
+  <th>Тема</th>
+  <th>Урок</th>
+  <th>Статус</th>
+  <th>Дата / доказательство</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>T-001</td>
+  <td>SDLC</td>
+  <td><a href="#doc3">001</a></td>
+  <td>ISSUED</td>
+  <td>28.11.2026 · урок предоставлен</td>
+</tr>
+<tr>
+  <td>T-002</td>
+  <td>SDD — Spec-Driven Development</td>
+  <td>002 (план)</td>
+  <td>NOT_STARTED</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>T-003</td>
+  <td>Spec Kit</td>
+  <td>003 (план)</td>
+  <td>OVERVIEW</td>
+  <td>28.11.2026 · обзор в чате; не проверено</td>
+</tr>
+<tr>
+  <td>T-004</td>
+  <td>TDD</td>
+  <td>—</td>
+  <td>NOT_STARTED</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>T-005</td>
+  <td>BDD</td>
+  <td>—</td>
+  <td>NOT_STARTED</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>T-006</td>
+  <td>DDD</td>
+  <td>—</td>
+  <td>NOT_STARTED</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>T-007</td>
+  <td>SOLID</td>
+  <td>—</td>
+  <td>NOT_STARTED</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>T-008</td>
+  <td>DRY</td>
+  <td>—</td>
+  <td>NOT_STARTED</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>T-009</td>
+  <td>KISS</td>
+  <td>—</td>
+  <td>NOT_STARTED</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>T-010</td>
+  <td>YAGNI</td>
+  <td>—</td>
+  <td>NOT_STARTED</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>T-011</td>
+  <td>ADR</td>
+  <td>—</td>
+  <td>NOT_STARTED</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>T-012</td>
+  <td>Clean Architecture</td>
+  <td>—</td>
+  <td>NOT_STARTED</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>T-013</td>
+  <td>Design Patterns</td>
+  <td>—</td>
+  <td>NOT_STARTED</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>T-014</td>
+  <td>Agile / Waterfall / Scrum / Kanban</td>
+  <td>—</td>
+  <td>NOT_STARTED</td>
+  <td>—</td>
+</tr>
+</tbody>
+</table>
+<h3>2. AI Engineering</h3>
+<table>
+<thead>
+<tr>
+  <th>ID</th>
+  <th>Тема</th>
+  <th>Урок</th>
+  <th>Статус</th>
+  <th>Дата / доказательство</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>T-015</td>
+  <td>Prompt Engineering</td>
+  <td>—</td>
+  <td>NOT_STARTED</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>T-016</td>
+  <td>Context Engineering</td>
+  <td>—</td>
+  <td>NOT_STARTED</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>T-017</td>
+  <td>Structured Output</td>
+  <td>—</td>
+  <td>NOT_STARTED</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>T-018</td>
+  <td>Function Calling</td>
+  <td>—</td>
+  <td>NOT_STARTED</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>T-019</td>
+  <td>Context Compaction</td>
+  <td>—</td>
+  <td>NOT_STARTED</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>T-020</td>
+  <td>Model Routing</td>
+  <td>—</td>
+  <td>NOT_STARTED</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>T-021</td>
+  <td>Prompt Caching</td>
+  <td>—</td>
+  <td>NOT_STARTED</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>T-022</td>
+  <td>ReAct</td>
+  <td>—</td>
+  <td>NOT_STARTED</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>T-023</td>
+  <td>Fine-tuning</td>
+  <td>—</td>
+  <td>NOT_STARTED</td>
+  <td>—</td>
+</tr>
+</tbody>
+</table>
+<h3>3. Agentic Engineering</h3>
+<table>
+<thead>
+<tr>
+  <th>ID</th>
+  <th>Тема</th>
+  <th>Урок</th>
+  <th>Статус</th>
+  <th>Дата / доказательство</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>T-024</td>
+  <td>Agent Harness</td>
+  <td>—</td>
+  <td>NOT_STARTED</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>T-025</td>
+  <td>Agent Loop</td>
+  <td>—</td>
+  <td>NOT_STARTED</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>T-026</td>
+  <td>MCP</td>
+  <td>—</td>
+  <td>NOT_STARTED</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>T-027</td>
+  <td>Agent Skills</td>
+  <td>—</td>
+  <td>NOT_STARTED</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>T-028</td>
+  <td>Hooks</td>
+  <td>—</td>
+  <td>NOT_STARTED</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>T-029</td>
+  <td>Subagents</td>
+  <td>—</td>
+  <td>NOT_STARTED</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>T-030</td>
+  <td>Orchestration</td>
+  <td>—</td>
+  <td>NOT_STARTED</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>T-031</td>
+  <td>Handoff</td>
+  <td>—</td>
+  <td>NOT_STARTED</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>T-032</td>
+  <td>Human-in-the-loop</td>
+  <td>—</td>
+  <td>NOT_STARTED</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>T-033</td>
+  <td>A2A</td>
+  <td>—</td>
+  <td>NOT_STARTED</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>T-034</td>
+  <td>Sandboxing</td>
+  <td>—</td>
+  <td>NOT_STARTED</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>T-035</td>
+  <td>Agent Memory</td>
+  <td>—</td>
+  <td>NOT_STARTED</td>
+  <td>—</td>
+</tr>
+</tbody>
+</table>
+<h3>4. Knowledge &amp; Memory</h3>
+<table>
+<thead>
+<tr>
+  <th>ID</th>
+  <th>Тема</th>
+  <th>Урок</th>
+  <th>Статус</th>
+  <th>Дата / доказательство</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>T-036</td>
+  <td>Embeddings</td>
+  <td>—</td>
+  <td>NOT_STARTED</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>T-037</td>
+  <td>Semantic Search</td>
+  <td>—</td>
+  <td>NOT_STARTED</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>T-038</td>
+  <td>Chunking</td>
+  <td>—</td>
+  <td>NOT_STARTED</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>T-039</td>
+  <td>RAG</td>
+  <td>—</td>
+  <td>NOT_STARTED</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>T-040</td>
+  <td>Vector Database</td>
+  <td>—</td>
+  <td>NOT_STARTED</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>T-041</td>
+  <td>Hybrid Search</td>
+  <td>—</td>
+  <td>NOT_STARTED</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>T-042</td>
+  <td>Reranking</td>
+  <td>—</td>
+  <td>NOT_STARTED</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>T-043</td>
+  <td>Knowledge Graph</td>
+  <td>—</td>
+  <td>NOT_STARTED</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>T-044</td>
+  <td>GraphRAG</td>
+  <td>—</td>
+  <td>NOT_STARTED</td>
+  <td>—</td>
+</tr>
+</tbody>
+</table>
+<h3>5. Engineering Infrastructure &amp; Reliability</h3>
+<table>
+<thead>
+<tr>
+  <th>ID</th>
+  <th>Тема</th>
+  <th>Урок</th>
+  <th>Статус</th>
+  <th>Дата / доказательство</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>T-045</td>
+  <td>Git fundamentals</td>
+  <td>—</td>
+  <td>NOT_STARTED</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>T-046</td>
+  <td>Git Worktrees</td>
+  <td>—</td>
+  <td>NOT_STARTED</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>T-047</td>
+  <td>CI/CD</td>
+  <td>—</td>
+  <td>NOT_STARTED</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>T-048</td>
+  <td>GitHub Actions</td>
+  <td>—</td>
+  <td>NOT_STARTED</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>T-049</td>
+  <td>Unit Testing</td>
+  <td>—</td>
+  <td>NOT_STARTED</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>T-050</td>
+  <td>Integration Testing</td>
+  <td>—</td>
+  <td>NOT_STARTED</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>T-051</td>
+  <td>E2E Testing</td>
+  <td>—</td>
+  <td>NOT_STARTED</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>T-052</td>
+  <td>Regression Testing</td>
+  <td>—</td>
+  <td>NOT_STARTED</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>T-053</td>
+  <td>Agent Evals</td>
+  <td>—</td>
+  <td>NOT_STARTED</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>T-054</td>
+  <td>Guardrails</td>
+  <td>—</td>
+  <td>NOT_STARTED</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>T-055</td>
+  <td>Quality Gates</td>
+  <td>—</td>
+  <td>NOT_STARTED</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>T-056</td>
+  <td>Observability</td>
+  <td>—</td>
+  <td>NOT_STARTED</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>T-057</td>
+  <td>Tracing</td>
+  <td>—</td>
+  <td>NOT_STARTED</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>T-058</td>
+  <td>Docker</td>
+  <td>—</td>
+  <td>NOT_STARTED</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>T-059</td>
+  <td>Secrets Management</td>
+  <td>—</td>
+  <td>NOT_STARTED</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>T-060</td>
+  <td>Cost Optimization</td>
+  <td>—</td>
+  <td>NOT_STARTED</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>T-061</td>
+  <td>Deployment &amp; Rollback</td>
+  <td>—</td>
+  <td>NOT_STARTED</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>T-062</td>
+  <td>Monitoring &amp; Maintenance</td>
+  <td>—</td>
+  <td>NOT_STARTED</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>T-063</td>
+  <td>Security / DevSecOps</td>
+  <td>—</td>
+  <td>NOT_STARTED</td>
+  <td>—</td>
+</tr>
+</tbody>
+</table>
+<h2>3. Самопроверка и пробелы</h2>
+<table>
+<thead>
+<tr>
+  <th>Урок</th>
+  <th>Прочитано</th>
+  <th>Ответы / оценка</th>
+  <th>Что повторить</th>
+  <th>Решение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>001 SDLC</td>
+  <td>Не подтверждено</td>
+  <td>Не проверено</td>
+  <td>Определить после ответов</td>
+  <td>Открыто</td>
+</tr>
+</tbody>
+</table>
+<p>Шаблон записи: дата; ID темы; вопросы; ответы или ссылка; ошибки; обратная связь; повторная проверка; итоговый статус.</p>
+<h2>4. Исследования инструментов</h2>
+<table>
+<thead>
+<tr>
+  <th>ID</th>
+  <th>Вопрос / объект</th>
+  <th>Статус</th>
+  <th>Результат / доказательство</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>R-001</td>
+  <td>Spec Kit: возможности, ограничения, интеграции</td>
+  <td>IN_PROGRESS</td>
+  <td>Обзор репозитория уже обсуждался; сравнение и самостоятельная проверка отложены</td>
+</tr>
+<tr>
+  <td>R-002</td>
+  <td>Spec Kit / OpenSpec / BMAD: сравнение SDD</td>
+  <td>PLANNED</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>R-003</td>
+  <td>Codex / Claude Code / OpenCode / Aider</td>
+  <td>PLANNED</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>R-004</td>
+  <td>MCP, Skills, Hooks: возможности и безопасность</td>
+  <td>PLANNED</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>R-005</td>
+  <td>RAG: LlamaIndex / Haystack / LangChain</td>
+  <td>PLANNED</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>R-006</td>
+  <td>Qdrant / Chroma / pgvector и лёгкие альтернативы</td>
+  <td>PLANNED</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>R-007</td>
+  <td>LangGraph / CrewAI / Agents SDK / AutoGen</td>
+  <td>PLANNED</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>R-008</td>
+  <td>Promptfoo / DeepEval / Ragas</td>
+  <td>PLANNED</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>R-009</td>
+  <td>Langfuse / Phoenix / OpenTelemetry</td>
+  <td>PLANNED</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>R-010</td>
+  <td>GitHub Actions / n8n / Prefect</td>
+  <td>PLANNED</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>R-011</td>
+  <td>pytest / Vitest / Playwright</td>
+  <td>PLANNED</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>R-012</td>
+  <td>LiteLLM / OpenRouter, тарифы и лимиты</td>
+  <td>PLANNED</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>R-013</td>
+  <td>Codespaces / Colab: пригодность для слабого ПК</td>
+  <td>PLANNED</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td>R-014</td>
+  <td>Obsidian / Markdown / Git: база знаний</td>
+  <td>DEFERRED</td>
+  <td>До накопления конспектов</td>
+</tr>
+</tbody>
+</table>
+<p>Шаблон исследования: <strong>ID, дата, вопрос, гипотеза, источники (URL, версия, дата), сравниваемые варианты, критерии (качество, цена, ресурсы, сложность, безопасность), факты, вывод, неизвестное, дальнейшие действия.</strong> Не принимать маркетинговые утверждения за результаты тестирования.</p>
+<h2>5. Практика и эксперименты</h2>
+<table>
+<thead>
+<tr>
+  <th>ID</th>
+  <th>Эксперимент</th>
+  <th>Связь</th>
+  <th>Статус</th>
+  <th>Критерий / результат</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>E-001</td>
+  <td>Спроектировать жизненный цикл маленького продукта</td>
+  <td>T-001</td>
+  <td>PLANNED</td>
+  <td>Цель, FR/NFR, MVP, дизайн, тесты, выпуск, поддержка; см. урок 001</td>
+</tr>
+<tr>
+  <td>E-002</td>
+  <td>Обычный промпт против SDD</td>
+  <td>T-002, T-003</td>
+  <td>PLANNED</td>
+  <td>Одинаковая задача и тесты; записать качество, время, расход</td>
+</tr>
+<tr>
+  <td>E-003</td>
+  <td>Реализация с TDD и без него</td>
+  <td>TDD</td>
+  <td>PLANNED</td>
+  <td>Сравнимые задания и независимые тесты</td>
+</tr>
+<tr>
+  <td>E-004</td>
+  <td>Контекст с файлами и без них</td>
+  <td>Context Engineering</td>
+  <td>PLANNED</td>
+  <td>Сравнить точность и расход токенов</td>
+</tr>
+<tr>
+  <td>E-005</td>
+  <td>Мини-RAG против поиска без LLM</td>
+  <td>RAG</td>
+  <td>PLANNED</td>
+  <td>Набор вопросов, проверяемые источники, цена</td>
+</tr>
+<tr>
+  <td>E-006</td>
+  <td>Один агент против разделения ролей</td>
+  <td>Orchestration</td>
+  <td>PLANNED</td>
+  <td>Сравнить ошибки, стоимость и переделки</td>
+</tr>
+<tr>
+  <td>E-007</td>
+  <td>Проверка AI-кода в CI</td>
+  <td>CI/CD, Evals</td>
+  <td>PLANNED</td>
+  <td>Зафиксировать воспроизводимые проверки</td>
+</tr>
+<tr>
+  <td>E-008</td>
+  <td>Независимый ревьюер против самопроверки</td>
+  <td>Quality Gates</td>
+  <td>PLANNED</td>
+  <td>Сравнить обнаруженные дефекты</td>
+</tr>
+</tbody>
+</table>
+<h3>Шаблон протокола эксперимента (копировать для каждого E-ID)</h3>
+<ul>
+<li>ID, название, дата, статус:</li>
+<li>Связанные темы и проект:</li>
+<li>Исследовательский вопрос и проверяемая гипотеза:</li>
+<li>Базовый вариант (baseline) и сравниваемый вариант:</li>
+<li>Что одинаково: задача, исходный код/данные, тесты, модель/версия, лимиты:</li>
+<li>Что меняется (по возможности один фактор):</li>
+<li>Среда, инструменты, промпты, настройки, число повторов:</li>
+<li>Критерий приёмки, метрики, бюджет и условия остановки:</li>
+<li>Артефакты: Git commit, лог, тесты, отчёт, ссылки:</li>
+<li>Фактические результаты (время, токены, стоимость, тесты, ошибки, переделки):</li>
+<li>Ограничения и источники систематической ошибки:</li>
+<li>Вывод (поддержана ли гипотеза) и следующий шаг:</li>
+</ul>
+<h2>6. Проекты</h2>
+<table>
+<thead>
+<tr>
+  <th>ID</th>
+  <th>Название</th>
+  <th>Статус</th>
+  <th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>P-001</td>
+  <td>Новый учебный проект (название не выбрано)</td>
+  <td>IDEA</td>
+  <td>Проверить изученные принципы</td>
+</tr>
+<tr>
+  <td>P-002</td>
+  <td>Будущая Obsidian база знаний</td>
+  <td>DEFERRED</td>
+  <td>Собрать конспекты, редактура, передача Codex</td>
+</tr>
+</tbody>
+</table>
+<p>Кандидаты P-001: AI Knowledge Base, AI Code Review Assistant, AI Research Assistant, AI Engineering Lab. Решение не принято. Не начинать проект только ради внедрения всех технологий.</p>
+<h3>Карточка проекта (копировать после выбора)</h3>
+<table>
+<thead>
+<tr>
+  <th>Поле</th>
+  <th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>ID, название, дата</td>
+  <td></td>
+</tr>
+<tr>
+  <td>Проблема, пользователи, цель</td>
+  <td></td>
+</tr>
+<tr>
+  <td>MVP / вне scope</td>
+  <td></td>
+</tr>
+<tr>
+  <td>Требования и критерии приёмки</td>
+  <td></td>
+</tr>
+<tr>
+  <td>Стек, ресурсы, бюджет</td>
+  <td></td>
+</tr>
+<tr>
+  <td>Репозиторий, baseline commit</td>
+  <td></td>
+</tr>
+<tr>
+  <td>Методологии и обоснование</td>
+  <td></td>
+</tr>
+<tr>
+  <td>Связанные темы / исследования / эксперименты</td>
+  <td></td>
+</tr>
+<tr>
+  <td>Риски, блокеры</td>
+  <td></td>
+</tr>
+<tr>
+  <td>Следующий шаг</td>
+  <td></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Идея исследована и согласована</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Требования проверяемы и согласованы</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Архитектура и ограничения описаны</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Задачи декомпозированы</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Реализация и тесты выполнены</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Независимое ревью и приёмка</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Выпуск/демонстрация и инструкции</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Ретроспектива и результаты экспериментов</li>
+</ul>
+<h2>7. Журнал занятий</h2>
+<table>
+<thead>
+<tr>
+  <th>Дата</th>
+  <th>Тема / действие</th>
+  <th>Затраченное время</th>
+  <th>Результат</th>
+  <th>Следующий шаг</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>28.11.2026</td>
+  <td>Spec Kit (обзор)</td>
+  <td>Не записано</td>
+  <td>Обсудили назначение и возможности</td>
+  <td>Углубить после SDD</td>
+</tr>
+<tr>
+  <td>28.11.2026</td>
+  <td>Урок 001 SDLC</td>
+  <td>Не записано</td>
+  <td>Материал выдан</td>
+  <td>Прочитать, ответить на вопросы</td>
+</tr>
+</tbody>
+</table>
+<h2>8. История изменений статусов</h2>
+<table>
+<thead>
+<tr>
+  <th>Дата</th>
+  <th>ID</th>
+  <th>Было → стало</th>
+  <th>Основание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>28.11.2026</td>
+  <td>T-003</td>
+  <td>NOT_STARTED → OVERVIEW</td>
+  <td>Обзор Spec Kit в чате</td>
+</tr>
+<tr>
+  <td>28.11.2026</td>
+  <td>T-001</td>
+  <td>NOT_STARTED → ISSUED</td>
+  <td>Создан урок 001</td>
+</tr>
+<tr>
+  <td>28.11.2026</td>
+  <td>E-001</td>
+  <td>— → PLANNED</td>
+  <td>Упражнение задано, не выполнено</td>
+</tr>
+<tr>
+  <td>28.11.2026</td>
+  <td>P-001</td>
+  <td>— → IDEA</td>
+  <td>Перечень вариантов, выбор отложен</td>
+</tr>
+</tbody>
+</table>
+<h2>9. Открытые вопросы и ближайшие действия</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Прочитать урок 001.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Ответить на вопросы самопроверки; при необходимости повторить материал.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Выполнить E-001 или явно отложить его.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Начать урок 002 — SDD.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Позже провести сравнительное исследование Spec Kit (R-001/R-002).</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Хранить последнюю копию трекера вместе с конспектами.</li>
+</ul>
+<h2>10. Передача в новый чат</h2>
+<p>Актуальный статус: <strong>теоретическое обучение, урок 001 выдан, знания ещё не проверены</strong>. Новый проект не выбран. Локальные большие LLM не нужны; личный ноутбук слабый, облачные подписки/API — предпочтительный путь. Передать файлы карты курса, регламента, этого трекера и нужных уроков. В новом чате сначала сверить статусы, затем продолжить с последнего подтверждённого шага.</p>
+</article><article id="doc3"><h1>001 · SDLC — жизненный цикл разработки ПО</h1>
+<p><strong>Модуль 1 · Software Engineering Foundations · 28 ноября 2026</strong></p>
+<blockquote>
+<p>Цель: понимать разработку как управляемый цикл превращения идеи в работающий, проверенный и поддерживаемый продукт. Уметь отличать SDLC от методологии, фреймворка и отдельной инженерной практики.</p>
+</blockquote>
+<h2>1. Определение и назначение</h2>
+<p>SDLC (Software Development Life Cycle) — совокупность процессов, через которые проходит программный продукт от идеи до вывода из эксплуатации. Он помогает согласовать ожидания, распределить ресурсы, выявить риски, проверить качество и поддерживать продукт после выпуска. Написание кода — лишь часть цикла. Число этапов и названия различаются между организациями. SDLC не предписывает единственный порядок действий: этапы могут перекрываться и повторяться.</p>
+<p>Разработка без управления жизненным циклом часто приводит к противоречивым требованиям, позднему обнаружению дефектов, неоправданной архитектуре и отсутствию плана поддержки. ИИ ускоряет реализацию, но не устраняет эти проблемы: быстро написанная неправильная программа остаётся неправильной.</p>
+<pre><code class="language-mermaid">flowchart TD
+ A[Planning] --&gt; B[Requirements]
+ B --&gt; C[Design]
+ C --&gt; D[Development]
+ D --&gt; E[Testing]
+ E --&gt; F[Deployment]
+ F --&gt; G[Maintenance]
+ G --&gt;|Feedback| A
+ G --&gt; H[Retirement]
+ E -. defects .-&gt; D
+ C -. clarification .-&gt; B
+</code></pre>
+<h2>2. Основные этапы</h2>
+<p>Для всех этапов используем условный пример AI Knowledge Base — приложение, которое ищет сведения в технических документах и формирует ответы со ссылками на источники. Это иллюстрация, а не утверждённый проект.</p>
+<h3>Planning — планирование</h3>
+<p>Ответить на вопросы: зачем продукт, для кого, какую проблему решает, какие ресурсы и ограничения существуют? Scope — границы задачи, Feasibility Study — оценка осуществимости. Например, начальная версия читает текстовые файлы и использует облачный API; сканы, сложная авторизация и локальная LLM не входят в MVP. Нужно заранее учитывать доступный компьютер, бюджет, конфиденциальность документов и альтернативы (обычный поиск, существующие приложения).</p>
+<p>Результат: цели, границы, риски, оценка осуществимости и решение о продолжении. Не следует начинать реализацию, если потребность не определена.</p>
+<h3>Requirements — требования</h3>
+<p>Functional Requirements (FR) описывают действия системы: загрузить документ, найти фрагмент, ответить на вопрос, показать источник. Non-functional Requirements (NFR) определяют свойства и ограничения: задержка, надёжность, безопасность, стоимость. Требования должны быть проверяемыми. «Быстрый поиск» не даёт ясного критерия; «95% запросов к фиксированному тестовому набору из 1000 документов выполняются не более чем за 2 секунды в определённой среде» — пример измеримого требования. Числа условны и нуждаются в согласовании.</p>
+<p>Acceptance Criteria — критерии приёмки конкретного требования. Например, если ответ не найден в документах, программа сообщает об отсутствии подтверждения. Не следует смешивать желаемый результат и выбранный механизм: требование к ответу не обязывает сразу использовать конкретную векторную БД.</p>
+<p>Результат: спецификация, пользовательские сценарии, ограничения, критерии приёмки. SDD и Spec Kit помогают структурировать эту работу.</p>
+<h3>Design — проектирование</h3>
+<p>Определить способ реализации: архитектуру, модули, контракты интерфейсов, схемы данных, зависимости, обработку ошибок и угрозы. Условная архитектура: интерфейс → backend → поиск фрагментов → генерация ответа через облачную LLM. Хранилище документов и модель подключаются как отдельные компоненты. Это упрощённый пример; точный дизайн выбирают после исследования.</p>
+<p>ADR (Architecture Decision Record) фиксирует контекст решения, выбранный вариант, причины и последствия. Например, SQLite вместо отдельного сервера БД для маленького прототипа; решение может измениться при росте требований. Архитектура не обязана быть сложной: выбирают минимальный дизайн, удовлетворяющий требованиям.</p>
+<p>Результат: технический план, архитектурная схема, контракты, модель данных и значимые ADR.</p>
+<h3>Development — реализация</h3>
+<p>Разработка исходного кода, тестов, документации, работа с Git и ревью. Пример: сначала простой поиск по файлам, затем модуль облачной модели и отображение источников. Каждую небольшую часть можно проверять независимо. В TDD часть тестов пишут до реализации; это не требует, чтобы весь этап тестирования следовал за кодом.</p>
+<p>Результат: код, тесты, изменения, пригодные к ревью, и инструкции запуска. ИИ-агент должен получать не только задачу, но и ограничения, разрешённые области изменений, критерии завершения.</p>
+<h3>Testing — тестирование</h3>
+<table>
+<thead>
+<tr>
+  <th>Тип</th>
+  <th>Что проверяет</th>
+  <th>Пример</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Unit</td>
+  <td>Отдельную функцию</td>
+  <td>Разделение текста на фрагменты</td>
+</tr>
+<tr>
+  <td>Integration</td>
+  <td>Взаимодействие частей</td>
+  <td>Поиск передаёт результаты генератору</td>
+</tr>
+<tr>
+  <td>E2E</td>
+  <td>Пользовательский сценарий</td>
+  <td>Загрузка → вопрос → ответ → источник</td>
+</tr>
+<tr>
+  <td>Regression</td>
+  <td>Сохранность прежнего поведения</td>
+  <td>Новая функция не ломает старый поиск</td>
+</tr>
+<tr>
+  <td>Performance</td>
+  <td>Время и нагрузку</td>
+  <td>Задержка на наборе запросов</td>
+</tr>
+<tr>
+  <td>Security</td>
+  <td>Защищённость</td>
+  <td>Ключ API не попадает в логи</td>
+</tr>
+<tr>
+  <td>Acceptance</td>
+  <td>Соответствие требованиям</td>
+  <td>Источник действительно подтверждает ответ</td>
+</tr>
+</tbody>
+</table>
+<p>Verification — проверка соответствия заданным требованиям; Validation — проверка того, подходит ли продукт для предполагаемой цели. Успешные тесты покрывают проверенные условия, а не доказывают отсутствие всех ошибок. Тестирование начинается уже при работе с требованиями и дизайном и продолжается после релиза.</p>
+<p>Результат: результаты тестов, дефекты, доказательства выполнения критериев, решение о готовности.</p>
+<h3>Deployment — развёртывание</h3>
+<p>Доставка версии пользователям. Часто существуют development (разработка), staging (предрелизная среда), production (рабочая среда). Даже небольшой локальный релиз требует воспроизводимого запуска, управления конфигурацией, секретами, версиями зависимостей и плана восстановления. В крупной системе важны миграции данных, мониторинг, rollback (откат). Deployment не всегда равен Release: код можно развернуть, но включить функцию пользователям позже.</p>
+<p>Результат: доступная и проверенная версия, инструкции эксплуатации, при необходимости план отката.</p>
+<h3>Maintenance и Retirement — поддержка и вывод из эксплуатации</h3>
+<p>Поддержка включает исправление дефектов, обновление зависимостей, анализ обратной связи, мониторинг и планирование новых возможностей. Feedback возвращает команду к требованиям. Retirement/Decommissioning — контролируемое прекращение работы: миграция или удаление данных, отключение ключей и инфраструктуры, уведомление пользователей, архивирование необходимых материалов.</p>
+<p>Результат: поддерживаемый продукт либо безопасное завершение его эксплуатации.</p>
+<h2>3. Модели организации цикла</h2>
+<table>
+<thead>
+<tr>
+  <th>Подход</th>
+  <th>Суть</th>
+  <th>Когда полезен</th>
+  <th>Ограничения</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Waterfall</td>
+  <td>Преимущественно последовательные этапы</td>
+  <td>Стабильные требования и формальные точки согласования</td>
+  <td>Поздняя обратная связь, дорогие изменения</td>
+</tr>
+<tr>
+  <td>Iterative</td>
+  <td>Повторное улучшение решения</td>
+  <td>Неизвестны детали реализации</td>
+  <td>Нужны цели и контроль итераций</td>
+</tr>
+<tr>
+  <td>Incremental</td>
+  <td>Доставка новых частей функциональности</td>
+  <td>Можно разделить продукт на полезные части</td>
+  <td>Необходима интеграция частей</td>
+</tr>
+<tr>
+  <td>Agile</td>
+  <td>Адаптация, сотрудничество, регулярная поставка и обратная связь</td>
+  <td>Изменяющиеся требования</td>
+  <td>Не заменяет дисциплину и архитектуру</td>
+</tr>
+<tr>
+  <td>V-Model</td>
+  <td>Сопоставление уровней проектирования с проверками</td>
+  <td>Важна прослеживаемость требований</td>
+  <td>Меньше гибкости при строгом последовательном применении</td>
+</tr>
+<tr>
+  <td>Spiral</td>
+  <td>Повторные циклы с оценкой риска</td>
+  <td>Сложные и неопределённые проекты</td>
+  <td>Больше управленческой работы</td>
+</tr>
+<tr>
+  <td>Prototyping</td>
+  <td>Экспериментальная проверка идеи</td>
+  <td>Неясны потребность, UX, технология</td>
+  <td>Прототип не всегда пригоден к production</td>
+</tr>
+</tbody>
+</table>
+<p>Итерация улучшает существующее решение (например, точность поиска); инкремент добавляет возможность (например, импорт Markdown). Часто используют оба подхода. Agile — ценности и принципы, опубликованные в 2001 году; не означает отсутствие документации. Scrum — фреймворк итеративной и инкрементальной работы, Kanban — подход к управлению потоком. DevOps — культурные и технические практики сотрудничества разработки и эксплуатации, автоматизации и обратной связи, а не просто альтернативная последовательность фаз SDLC.</p>
+<h2>4. SDLC и остальные термины</h2>
+<table>
+<thead>
+<tr>
+  <th>Термин</th>
+  <th>Место в процессе</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>SDLC</td>
+  <td>Общая рамка жизненного цикла</td>
+</tr>
+<tr>
+  <td>Agile / Waterfall</td>
+  <td>Организация работы и обратной связи</td>
+</tr>
+<tr>
+  <td>SDD (Spec-Driven Development)</td>
+  <td>Разработка по спецификации, связывает требования, план и реализацию</td>
+</tr>
+<tr>
+  <td>TDD (Test-Driven Development)</td>
+  <td>Цикл тест → минимальная реализация → рефакторинг</td>
+</tr>
+<tr>
+  <td>BDD (Behavior-Driven Development)</td>
+  <td>Уточнение и описание поведения через примеры</td>
+</tr>
+<tr>
+  <td>DDD (Domain-Driven Design)</td>
+  <td>Проектирование модели вокруг предметной области</td>
+</tr>
+<tr>
+  <td>CI/CD</td>
+  <td>Автоматизация интеграции, проверок и доставки</td>
+</tr>
+<tr>
+  <td>DevSecOps / SSDF</td>
+  <td>Встраивание безопасности в цикл</td>
+</tr>
+<tr>
+  <td>Spec Kit</td>
+  <td>Инструментарий для структурированного процесса с агентами</td>
+</tr>
+</tbody>
+</table>
+<p>Нельзя сравнивать SDLC и TDD как взаимоисключающие методы: один описывает весь жизненный цикл, другой — практику разработки. SDD здесь означает Spec-Driven Development; аббревиатура в иных контекстах может означать Software Design Document/Description.</p>
+<h2>5. Как использовать SDLC с ИИ</h2>
+<p>ИИ может помогать на всех этапах: исследовать потребность, уточнять спецификацию, предлагать архитектуру, писать код, генерировать тесты, составлять инструкции, анализировать логи. Ответственность за решение и проверку остаётся у человека или команды. Для проекта полезны три роли: владелец утверждает цели, исполнитель реализует, независимый ревьюер проверяет доказательства. Даже один человек с двумя облачными чатами может разделить роли вручную, но независимость проверки требует доступа к требованиям и реальным результатам, а не только отчёту исполнителя.</p>
+<p>Quality Gate — условие перехода: например, требования согласованы, тесты прошли, блокирующих дефектов нет. Traceability — прослеживаемость требования до теста и реализации. Пример FR-001 → тест TC-001 → результат PASS/FAIL → решение приёмки. Security должна быть сквозной практикой: NIST SSDF специально предназначен для интеграции безопасной разработки в различные модели SDLC.</p>
+<p>Типовые ошибки: начать код до определения цели; путать рабочую демонстрацию и готовый продукт; считать вывод агента доказательством; не ограничивать объём; не проверять изменения; забыть поддержку и расходы. На слабом ноутбуке можно использовать облачные чаты и API, а локально хранить Markdown и небольшой код; облачный сервис не освобождает от проверки безопасности и бюджета.</p>
+<h2>6. Практика без установки инструментов</h2>
+<p><strong>E-001 — мини-спецификация жизненного цикла.</strong> Выбери небольшой продукт (можно условный поиск по документам). Составь: цель и одного пользователя; два функциональных и два нефункциональных требования; границы MVP; простой дизайн из 2–4 компонентов; три тестовых сценария; способ выпуска и один риск поддержки. Привяжи хотя бы один тест к требованию. Опиши, какую модель организации цикла выбрал и почему.</p>
+<p>Критерий выполнения: каждый этап имеет конкретный артефакт или решение; хотя бы одно требование измеримо; тест проверяет его; нет обязательных тяжёлых локальных инструментов. Код пока не требуется. Результат сохраняем в трекере; это проектирование, не проведённая реализация.</p>
+<h2>7. Самопроверка</h2>
+<ol>
+<li>Чем SDLC отличается от SDD и TDD?</li>
+<li>Какие этапы жизненного цикла существуют и что каждый производит?</li>
+<li>Чем FR отличается от NFR? Приведи по одному измеримому примеру.</li>
+<li>В чём разница между итерацией и инкрементом?</li>
+<li>Почему Agile не означает отказ от планирования?</li>
+<li>Чем verification отличается от validation?</li>
+<li>Почему тестирование и безопасность нельзя полностью откладывать до конца разработки?</li>
+<li>Что должен доказать ИИ-агент, прежде чем объявить задачу готовой?</li>
+</ol>
+<p>Критерий освоения курса для этой темы: своими словами корректно объяснить вопросы 1–8, устранить обнаруженные пробелы после обратной связи. Выполнение E-001 отмечается отдельно от теории.</p>
+<h2>8. Главное</h2>
+<p>SDLC задаёт карту жизненного цикла; методологии организуют движение по ней; практики улучшают отдельные этапы; инструменты помогают реализовывать практики. ИИ ускоряет работу, но цели, критерии, качество и эксплуатация не исчезают.</p>
+<h2>Источники</h2>
+<ul>
+<li><a href="https://www.ibm.com/think/topics/sdlc">IBM — What is the software development life cycle?</a> — обзор этапов и моделей.</li>
+<li><a href="https://agilemanifesto.org/principles.html">Agile Manifesto: Principles</a> — первоисточник принципов гибкой разработки.</li>
+<li><a href="https://scrumguides.org/scrum-guide.html">The Scrum Guide, 2020</a> — определение Scrum.</li>
+<li><a href="https://csrc.nist.gov/pubs/sp/800/218/final">NIST SP 800-218, SSDF v1.1</a> — интеграция безопасной разработки в SDLC.</li>
+<li><a href="https://github.com/github/spec-kit">GitHub Spec Kit</a> — инструмент, обзорно обсуждавшийся ранее.</li>
+</ul>
+<p>Источники для SDLC проверены 28.11.2026. Примеры требований, архитектуры и критериев в уроке — учебные.</p>
+<hr />
+<p><strong>Следующий урок:</strong> 002 — SDD (Spec-Driven Development). Перед переходом можно ответить на вопросы или отложить проверку с записью в трекере.</p>
+</article></main><footer>Версия для чтения офлайн. Для изменения прогресса используйте исходный Markdown-трекер. Mermaid-схема в HTML представлена исходным кодом; в Obsidian она отображается как диаграмма.</footer></body></html>

@@ -1,0 +1,12 @@
+# Локальное состояние интерфейса Obsidian (окна, вкладки, кэш)
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache/
+.obsidian/plugins/
+.trash/
+
+# Системные и временные файлы
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
